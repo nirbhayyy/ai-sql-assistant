@@ -1,0 +1,392 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI SQL Assistant turns plain-English questions into SQL, runs them on your database, and shows the results as tables, charts and insights."
+    />
+
+    <title>AI SQL Assistant | Ask your database in plain English</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- home.css includes the shared design system -->
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+  </head>
+
+  <body>
+    <!-- ================= HEADER ================= -->
+    <header class="app-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="AI SQL Assistant home">
+          <span class="brand-mark" aria-hidden="true">SQL</span>
+          <span>
+            <span class="brand-name">AI SQL Assistant</span>
+            <span class="brand-tag">Ask questions in plain English</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <nav class="top-nav" aria-label="Sections">
+            <a class="nav-btn" href="#features">Features</a>
+            <a class="nav-btn" href="#how">How it works</a>
+            <a class="nav-btn" href="#security">Security</a>
+            <a class="nav-btn" href="#faq">FAQ</a>
+          </nav>
+
+          <!-- Visitors -->
+          <div class="auth-buttons" data-auth="guest">
+            <a class="btn-ghost" href="/api/login-page/">Log in</a>
+            <a class="btn-primary" href="/api/register-page/">Register</a>
+          </div>
+
+          <!-- Signed-in users -->
+          <div class="auth-buttons" data-auth="user">
+            <a class="btn-primary" href="/api/sql-exe/">Open Assistant</a>
+
+            <div class="account-menu">
+              <button
+                type="button"
+                id="account-toggle"
+                class="account-toggle"
+                aria-expanded="false"
+                aria-controls="account-dropdown"
+                aria-haspopup="true"
+              >
+                <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
+                <span id="navbar-username">Account</span>
+                <span class="caret" aria-hidden="true">▾</span>
+              </button>
+
+              <div id="account-dropdown" class="account-dropdown" hidden>
+                <a href="/api/sql-exe/">Assistant</a>
+                <a href="/api/dash/">Dashboard</a>
+                <a href="/api/db-conn-ui//">Connections</a>
+                <button type="button" id="logout-button">Logout</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- ================= HERO ================= -->
+      <section class="wrap hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Natural language → SQL</span>
+
+          <h1>Ask your database anything, <em>in plain English.</em></h1>
+
+          <p class="lead">
+            Type a question. AI SQL Assistant writes the SQL, runs it on your
+            database, and shows the answer as a table, a chart and a short
+            insight, with the query right there for you to check.
+          </p>
+
+          <div class="hero-cta" data-auth="guest">
+            <a class="btn-primary btn-lg" href="/api/register-page/">Create your account</a>
+            <a class="btn-ghost btn-lg" href="/api/login-page/">Log in</a>
+          </div>
+
+          <div class="hero-cta" data-auth="user">
+            <a class="btn-primary btn-lg" href="/api/sql-exe/">Open Assistant</a>
+            <a class="btn-ghost btn-lg" href="/api/db-conn-ui/">Connect a database</a>
+          </div>
+
+          <ul class="hero-points">
+            <li>PostgreSQL, MySQL and SQLite</li>
+            <li>See and copy every query</li>
+            <li>Export results to CSV</li>
+          </ul>
+        </div>
+
+        <!-- Static illustration of the product -->
+        <div class="demo" role="img" aria-label="Example: the question 'Count customers in each city' produces a SQL query and a bar chart of results">
+          <div class="demo-top">
+            <span class="demo-label">Example</span>
+            <span class="demo-time">0.014 s</span>
+          </div>
+
+          <div class="demo-question">
+            <span>Count customers in each city</span>
+            <span class="demo-run">Run</span>
+          </div>
+
+          <pre><code><span class="sql-kw">SELECT</span> city, <span class="sql-kw">COUNT</span>(*) <span class="sql-kw">AS</span> total
+<span class="sql-kw">FROM</span> customers
+<span class="sql-kw">GROUP BY</span> city
+<span class="sql-kw">ORDER BY</span> total <span class="sql-kw">DESC</span>;</code></pre>
+
+          <div class="bars">
+            <div class="bar-row"><span>Mumbai</span><span class="bar" style="--w: 100%"></span><b>412</b></div>
+            <div class="bar-row"><span>Delhi</span><span class="bar" style="--w: 86%"></span><b>356</b></div>
+            <div class="bar-row"><span>Bengaluru</span><span class="bar" style="--w: 72%"></span><b>298</b></div>
+            <div class="bar-row"><span>Chennai</span><span class="bar" style="--w: 44%"></span><b>182</b></div>
+          </div>
+
+          <p class="demo-insight">
+            <strong>Insight</strong> Mumbai has the most customers, about 1.2×
+            the next city.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= WORKS WITH ================= -->
+      <section class="wrap works-with" aria-label="Supported databases">
+        <span class="works-label">Works with</span>
+        <span class="tag tag-1">PostgreSQL</span>
+        <span class="tag tag-2">MySQL</span>
+        <span class="tag tag-3">SQLite</span>
+        <span class="tag tag-4">Your own saved connections</span>
+      </section>
+
+      <!-- ================= FEATURES ================= -->
+      <section class="wrap section" id="features">
+        <div class="sec-head">
+          <span class="sec-kicker">Features</span>
+          <h2>Everything between a question and an answer</h2>
+          <p>
+            No SQL needed to get started, and nothing hidden if you do know it.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.3A8 8 0 1 1 21 12z"/></svg>
+            </span>
+            <h3>Ask in plain English</h3>
+            <p>
+              Describe what you want to know the way you would to a colleague.
+              The assistant works out the query for you.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
+            </span>
+            <h3>See and copy the SQL</h3>
+            <p>
+              Every answer comes with the generated query, highlighted and one
+              click from your clipboard, so you can check it or reuse it.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>
+            </span>
+            <h3>Tables, charts and insights</h3>
+            <p>
+              Results arrive as a table with a matching chart or headline
+              number, plus a short plain-English insight about what they show.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </span>
+            <h3>Connect your own databases</h3>
+            <p>
+              Save connections to your PostgreSQL, MySQL or SQLite databases
+              and switch between them from a single dropdown.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3>Searchable query history</h3>
+            <p>
+              Every question you ask is saved with its SQL and run time. Search
+              it, copy from it, or clear it whenever you like.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            </span>
+            <h3>Export to CSV</h3>
+            <p>
+              Take any result set with you. Download it as a CSV and open it in
+              the spreadsheet or tool you already use.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="wrap section" id="how">
+        <div class="sec-head">
+          <span class="sec-kicker">How it works</span>
+          <h2>From question to answer in three steps</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Connect a database</h3>
+            <p>
+              Add the host, port and a database account. The connection is
+              tested before it is saved.
+            </p>
+          </li>
+
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Ask a question</h3>
+            <p>
+              Pick the database, type your question and press
+              <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.
+            </p>
+          </li>
+
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Read the answer</h3>
+            <p>
+              Review the SQL, the results, the chart and the insight, then
+              export or ask a follow-up.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ================= SECURITY ================= -->
+      <section class="wrap section" id="security">
+        <div class="security">
+          <div class="sec-head left">
+            <span class="sec-kicker">Security</span>
+            <h2>Built to be careful with your data</h2>
+            <p>
+              You choose which database the assistant can reach, and you can see
+              every query it writes.
+            </p>
+          </div>
+
+          <ul class="security-list">
+            <li>
+              <strong>Use a read-only account.</strong>
+              We recommend connecting with a database user that can only read.
+            </li>
+            <li>
+              <strong>Passwords are encrypted.</strong>
+              Your database password is encrypted on the server before it is
+              stored.
+            </li>
+            <li>
+              <strong>Tested before saved.</strong>
+              A connection is only saved once it has connected successfully.
+            </li>
+            <li>
+              <strong>Your history is yours.</strong>
+              Query history is tied to your account and can be cleared at any
+              time.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ================= FAQ ================= -->
+      <section class="wrap section" id="faq">
+        <div class="sec-head">
+          <span class="sec-kicker">FAQ</span>
+          <h2>Common questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq">
+            <summary>Do I need to know SQL?</summary>
+            <p>
+              No. Ask in plain English. If you do know SQL, every answer shows
+              the query so you can review or copy it.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Which databases can I connect?</summary>
+            <p>
+              PostgreSQL, MySQL and SQLite. You can save several connections
+              and switch between them on the Assistant page.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Where do my past questions go?</summary>
+            <p>
+              They are saved to your query history with the generated SQL and
+              execution time. You can search the history or clear it.
+            </p>
+          </details>
+
+          <details class="faq">
+            <summary>Can I take the results with me?</summary>
+            <p>
+              Yes. Any result table can be exported as a CSV file.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ================= FINAL CTA ================= -->
+      <section class="wrap section">
+        <div class="cta">
+          <h2>Ready to ask your first question?</h2>
+          <p>Connect a database and get your first answer in minutes.</p>
+
+          <div class="hero-cta center" data-auth="guest">
+            <a class="btn-primary btn-lg" href="/api/register-page/">Create your account</a>
+            <a class="btn-ghost btn-lg" href="/api/login-page/">Log in</a>
+          </div>
+
+          <div class="hero-cta center" data-auth="user">
+            <a class="btn-primary btn-lg" href="/api/sql-exe/">Open Assistant</a>
+            <a class="btn-ghost btn-lg" href="/api/db-conn-ui/">Manage connections</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark" aria-hidden="true">SQL</span>
+          <span>
+            <span class="brand-name">AI SQL Assistant</span>
+            <span class="brand-tag">© 2026 AI SQL Assistant</span>
+          </span>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#security">Security</a>
+          <a href="#faq">FAQ</a>
+
+          <a href="/api/login-page/" data-auth="guest">Log in</a>
+          <a href="/api/register-page/" data-auth="guest">Register</a>
+
+          <a href="/api/" data-auth="user">Assistant</a>
+          <a href="/api/dash/" data-auth="user">Dashboard</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="{% static 'js/auth.js' %}" defer></script>
+    <script src="{% static 'js/home.js' %}" defer></script>
+  </body>
+</html>

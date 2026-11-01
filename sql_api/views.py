@@ -683,3 +683,8 @@ def Connect_database_ui(request):
 @login_required
 def History_page(request):
     return render(request,'history.html')
+
+
+
+def Home(request):
+    return render(request,'home.html')
