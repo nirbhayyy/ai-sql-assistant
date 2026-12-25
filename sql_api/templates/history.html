@@ -35,6 +35,8 @@
         </div>
 
         <div class="header-actions">
+          <time id="menu-clock" class="menu-clock"></time>
+
           <nav class="top-nav" aria-label="Pages">
             {% comment %} <a class="nav-btn" href="/api/">Assistant</a> {% endcomment %}
             <a class="nav-btn" href="/api/dash/">Dashboard</a>
@@ -63,6 +65,13 @@
         </div>
       </div>
     </header>
+
+    <nav class="desktop-icons" aria-label="Shortcuts">
+      <a href="/api/sql-exe/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="27" rx="3"/><path d="M15 14l6 5-6 5M25 25h8"/><path d="M12 33l-3 9h30l-3-9"/></svg><span>Assistant</span></a>
+      <a href="/api/dash/"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="3"/><path d="M14 33V24M24 33V16M34 33V21"/></svg><span>Dashboard</span></a>
+      <a href="/api/db-conn-ui/"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="15" ry="5"/><path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11M9 24c0 3 7 5 15 5s15-2 15-5"/></svg><span>Databases</span></a>
+      <a href="/api/history-ui/"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 12h13l4 5h19v23H6z"/><circle cx="24" cy="28" r="7"/><path d="M24 24v4h4"/></svg><span>History</span></a>
+    </nav>
 
     <div class="app">
       <main class="history-page">
@@ -107,5 +116,19 @@
     <script src="{% static 'js/history.js' %}"></script>
     <script src="{% static 'js/auth.js' %}" defer></script>
     <script src="{% static 'js/account.js' %}" defer></script>
+    <script>
+      (function () {
+        const el = document.getElementById("menu-clock");
+        function tick() {
+          const d = new Date();
+          el.textContent =
+            d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) +
+            "  " +
+            d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+        }
+        tick();
+        setInterval(tick, 10000);
+      })();
+    </script>
   </body>
 </html>

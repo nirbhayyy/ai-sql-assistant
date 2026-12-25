@@ -14,7 +14,7 @@
 :root {
     --cream: #F3EBD8;
     --paper: #F0EBDD;
-    --teal: #B8DDD6;
+    --teal: #89CFF0;
     --peach: #F2C4AE;
     --line: #232323;
 
@@ -545,7 +545,7 @@ button:focus-visible,
 /* wavy wallpaper */
 body {
     min-height: 100vh;
-    background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg fill='%23B8DDD6'%3E%3Cpath d='M0 0H620C520 150 250 250 0 230Z'/%3E%3Cpath d='M0 420C350 380 620 520 900 650S1300 760 1440 740V900H980C760 720 420 560 0 610Z'/%3E%3Cpath d='M680 0H1000C1060 180 1250 300 1440 320V470C1100 440 760 250 680 0Z'/%3E%3C/g%3E%3C/svg%3E") center / cover fixed;
+    background: var(--cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='none'%3E%3Cg fill='%2389CFF0'%3E%3Cpath d='M0 0H620C520 150 250 250 0 230Z'/%3E%3Cpath d='M0 420C350 380 620 520 900 650S1300 760 1440 740V900H980C760 720 420 560 0 610Z'/%3E%3Cpath d='M680 0H1000C1060 180 1250 300 1440 320V470C1100 440 760 250 680 0Z'/%3E%3C/g%3E%3C/svg%3E") center / cover fixed;
 }
 
 /* top menu bar */
