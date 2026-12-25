@@ -1,6 +1,7 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,110 +9,152 @@
     <title>AI SQL Dashboard</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="{% static 'css/dash.css' %}">
 </head>
 
 <body>
 
-<!-- ================= HEADER: brand on the left, page switcher on the right ================= -->
+    <!-- ================= HEADER: brand on the left, page switcher on the right ================= -->
 
-<header class="app-header">
-    <div class="header-inner">
+    <header class="app-header">
+        <div class="header-inner">
 
-        <div class="brand">
-            <span class="brand-mark" aria-hidden="true">AI</span>
-            <div>
-                <h1>AI SQL Dashboard</h1>
-                <p>Real-time analytics powered by PostgreSQL</p>
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">AI</span>
+                <div>
+                    <h1>AI SQL Dashboard</h1>
+                    <p>Real-time analytics powered by PostgreSQL</p>
+                </div>
             </div>
-        </div>
 
-        <nav class="top-nav" aria-label="Pages">
-            <a href="/api/sql-exe/" class="nav-btn">SQL Assistant</a>
-            <a href="/api/history-ui" class="nav-btn active" aria-current="page">History</a>
-        </nav>
+            <div class="header-actions">
+                <time id="menu-clock" class="menu-clock"></time>
 
-    </div>
-</header>
-
-<main class="app">
-
-    <!-- Shown only if the data request fails -->
-    <section id="dash-error" class="panel" role="alert" aria-live="assertive" hidden>
-        <div class="error-box">
-            <strong>Couldn't load the dashboard</strong>
-            <p id="dash-error-message"></p>
-        </div>
-    </section>
-
-    <!-- ================= KPI ================= -->
-
-    <section class="dashboard-grid" aria-labelledby="kpi-heading">
-        <h2 id="kpi-heading" class="visually-hidden">Key metrics</h2>
-
-        <div class="dash-card">
-            <span class="dash-label">Total Customers</span>
-            <p class="dash-value" id="db-total">—</p>
-        </div>
-
-        <div class="dash-card">
-            <span class="dash-label">Top City</span>
-            <p class="dash-value" id="db-city">—</p>
-        </div>
-
-        <div class="dash-card">
-            <span class="dash-label">Total Cities</span>
-            <p class="dash-value" id="db-cities">—</p>
-        </div>
-
-        <div class="dash-card">
-            <span class="dash-label">Years Available</span>
-            <p class="dash-value" id="db-years">—</p>
-        </div>
-    </section>
-
-    <!-- ================= Charts ================= -->
-
-    <section class="dashboard-chart-grid" aria-label="Charts">
-
-        <section class="panel chart-box" aria-labelledby="pie-heading">
-            <div class="panel-head">
-                <h3 id="pie-heading">Customer Distribution</h3>
+                <nav class="top-nav" aria-label="Pages">
+                    <a href="/api/sql-exe/" class="nav-btn">SQL Assistant</a>
+                    <a href="/api/history-ui" class="nav-btn active" aria-current="page">History</a>
+                </nav>
             </div>
-            <div class="chart-wrap">
-                <canvas id="dashboard-pie" role="img" aria-label="Pie chart of customers by city"></canvas>
+
+        </div>
+    </header>
+
+    <nav class="desktop-icons" aria-label="Shortcuts">
+        <a href="/api/sql-exe/"><svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="8" y="6" width="32" height="27" rx="3" />
+                <path d="M15 14l6 5-6 5M25 25h8" />
+                <path d="M12 33l-3 9h30l-3-9" />
+            </svg><span>Assistant</span></a>
+        <a href="/api/dash/"><svg viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="6" y="8" width="36" height="32" rx="3" />
+                <path d="M14 33V24M24 33V16M34 33V21" />
+            </svg><span>Dashboard</span></a>
+        <a href="/api/db-conn-ui/"><svg viewBox="0 0 48 48" aria-hidden="true">
+                <ellipse cx="24" cy="11" rx="15" ry="5" />
+                <path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11M9 24c0 3 7 5 15 5s15-2 15-5" />
+            </svg><span>Databases</span></a>
+        <a href="/api/history-ui/"><svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 12h13l4 5h19v23H6z" />
+                <circle cx="24" cy="28" r="7" />
+                <path d="M24 24v4h4" />
+            </svg><span>History</span></a>
+    </nav>
+
+    <main class="app">
+
+        <!-- Shown only if the data request fails -->
+        <section id="dash-error" class="panel" role="alert" aria-live="assertive" hidden>
+            <div class="error-box">
+                <strong>Couldn't load the dashboard</strong>
+                <p id="dash-error-message"></p>
             </div>
         </section>
 
-        <section class="panel chart-box" aria-labelledby="line-heading">
-            <div class="panel-head">
-                <h3 id="line-heading">Customer Growth</h3>
+        <!-- ================= KPI ================= -->
+
+        <section class="dashboard-grid" aria-labelledby="kpi-heading">
+            <h2 id="kpi-heading" class="visually-hidden">Key metrics</h2>
+
+            <div class="dash-card">
+                <span class="dash-label">Total Customers</span>
+                <p class="dash-value" id="db-total">—</p>
             </div>
-            <div class="chart-wrap">
-                <canvas id="dashboard-line" role="img" aria-label="Line chart of customers per year"></canvas>
+
+            <div class="dash-card">
+                <span class="dash-label">Top City</span>
+                <p class="dash-value" id="db-city">—</p>
+            </div>
+
+            <div class="dash-card">
+                <span class="dash-label">Total Cities</span>
+                <p class="dash-value" id="db-cities">—</p>
+            </div>
+
+            <div class="dash-card">
+                <span class="dash-label">Years Available</span>
+                <p class="dash-value" id="db-years">—</p>
             </div>
         </section>
 
-    </section>
+        <!-- ================= Charts ================= -->
 
-    <!-- ================= Table ================= -->
+        <section class="dashboard-chart-grid" aria-label="Charts">
 
-    <section class="panel" aria-labelledby="table-heading">
+            <section class="panel chart-box" aria-labelledby="pie-heading">
+                <div class="panel-head">
+                    <h3 id="pie-heading">Customer Distribution</h3>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="dashboard-pie" role="img" aria-label="Pie chart of customers by city"></canvas>
+                </div>
+            </section>
 
-        <div class="panel-head">
-            <h3 id="table-heading">City Statistics</h3>
-        </div>
+            <section class="panel chart-box" aria-labelledby="line-heading">
+                <div class="panel-head">
+                    <h3 id="line-heading">Customer Growth</h3>
+                </div>
+                <div class="chart-wrap">
+                    <canvas id="dashboard-line" role="img" aria-label="Line chart of customers per year"></canvas>
+                </div>
+            </section>
 
-        <div id="city-table"></div>
+        </section>
 
-    </section>
+        <!-- ================= Table ================= -->
 
-</main>
+        <section class="panel" aria-labelledby="table-heading">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="{% static 'js/dashboard.js' %}"></script>
+            <div class="panel-head">
+                <h3 id="table-heading">City Statistics</h3>
+            </div>
 
+            <div id="city-table"></div>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+
+    <script>
+        (function () {
+            const el = document.getElementById("menu-clock");
+            function tick() {
+                const d = new Date();
+                el.textContent =
+                    d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) +
+                    "  " +
+                    d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+            }
+            tick();
+            setInterval(tick, 10000);
+        })();
+    </script>
 </body>
+
 </html>

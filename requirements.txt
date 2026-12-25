@@ -16,3 +16,10 @@ google-genai
 langchain_huggingface
 openai
 groq
+chromadb
+sentence-transformers
+rank-bm25
+SQLAlchemy
+psycopg2-binary
+python-dotenv
+numpy

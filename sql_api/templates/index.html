@@ -1,239 +1,211 @@
 {% load static %}
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Ask questions about your data in plain English and get the SQL, a chart, and the results instantly."
-    />
-    <title>AI SQL Assistant</title>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Ask questions about your data in plain English and get the SQL, a chart, and the results instantly." />
+  <title>AI SQL Assistant</title>
 
-    <!-- Main CSS -->
-    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-  </head>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
 
-  <body>
-    <!-- ================= HEADER ================= -->
-    <header class="app-header">
-      <div class="header-inner">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">SQL</span>
-          <div>
-            <h1>AI SQL Assistant</h1>
-            <p>Ask questions in plain English</p>
-          </div>
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SQL</span>
+        <div>
+          <h1>AI SQL Assistant</h1>
+          <p>Ask questions in plain English</p>
         </div>
+      </div>
 
-        <div class="header-actions">
-          <nav class="top-nav" aria-label="Pages">
-            <a class="nav-btn active" href="/api/sql-exe/" aria-current="page">Assistant</a>
-            <a class="nav-btn" href="/api/dash/">Dashboard</a>
-            <a class="nav-btn" href="/api/db-conn-ui/">Connections</a>
-          </nav>
+      <div class="header-actions">
+        <nav class="top-nav" aria-label="Pages">
+          <a class="nav-btn active" href="/api/sql-exe/" aria-current="page">Assistant</a>
+          <a class="nav-btn" href="/api/dash/">Dashboard</a>
+          <a class="nav-btn" href="/api/db-conn-ui/">Connections</a>
+        </nav>
 
-          <div class="account-menu">
-            <button
-              type="button"
-              id="account-toggle"
-              class="account-toggle"
-              aria-expanded="false"
-              aria-controls="account-dropdown"
-              aria-haspopup="true"
-            >
-              <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
-              <span id="navbar-username">Loading…</span>
-              <span class="caret" aria-hidden="true">▾</span>
-            </button>
+        <div class="account-menu">
+          <button type="button" id="account-toggle" class="account-toggle" aria-expanded="false"
+            aria-controls="account-dropdown" aria-haspopup="true">
+            <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
+            <span id="navbar-username">Loading…</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
 
-            <div id="account-dropdown" class="account-dropdown" hidden>
-              <a href="/api/history-ui/" id="history-link">Query history</a>
-              <button type="button" id="logout-button">Logout</button>
-            </div>
+          <div id="account-dropdown" class="account-dropdown" hidden>
+            <a href="/api/history-ui/" id="history-link">Query history</a>
+            <button type="button" id="logout-button">Logout</button>
           </div>
         </div>
       </div>
-    </header>
-
-    <div class="app">
-        <main class="main">
-          <!-- DATABASE CONNECTION SELECTOR -->
-          <section class="panel connection-panel" aria-label="Database connection">
-            <label for="connection-select">Database</label>
-
-            <select id="connection-select" required>
-              <option value="">Loading saved connections...</option>
-            </select>
-
-            <div class="connection-meta">
-              <p id="connection-status" aria-live="polite">
-                Choose a saved database before running a query.
-              </p>
-
-              <a class="text-btn" href="/api/db-conn-ui/">Manage connections</a>
-            </div>
-          </section>
-
-          <!-- ASK FORM -->
-          <form id="ask-form" class="ask-form">
-            {% csrf_token %}
-
-            <label class="visually-hidden" for="question">
-              Ask a question about your data
-            </label>
-
-            <textarea
-              id="question"
-              rows="1"
-              placeholder="e.g. How many records are in each table?"
-              autocomplete="off"
-              spellcheck="false"
-            ></textarea>
-
-            <div class="ask-actions">
-              <span class="hint">
-                <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run
-              </span>
-
-              <button id="clear-btn" type="button" class="btn-ghost">Clear</button>
-
-              <button id="ask-btn" type="submit" class="btn-primary">
-                <span id="ask-btn-label">Run</span>
-              </button>
-            </div>
-          </form>
-
-          <!-- RECENT QUERIES (this database) -->
-          <section class="recent" aria-labelledby="history-heading" id="history-section">
-            <h2 id="history-heading">Recent queries</h2>
-
-            <ul id="history-list" class="history-list">
-              <li class="empty-hint">Recent queries will appear here.</li>
-            </ul>
-          </section>
-
-          <!-- ERROR -->
-          <section
-            id="error-panel"
-            class="panel"
-            role="alert"
-            aria-live="assertive"
-            hidden
-          >
-            <div class="error-box">
-              <strong>Something went wrong</strong>
-              <p id="error-message"></p>
-            </div>
-          </section>
-
-          <!-- LOADING SKELETON -->
-          <div id="loading" class="loading" aria-hidden="true" hidden>
-            <div class="skeleton skeleton-line"></div>
-            <div class="skeleton skeleton-block"></div>
-            <div class="skeleton skeleton-block short"></div>
-          </div>
-
-          <!-- SQL -->
-          <section id="sql-panel" class="panel" aria-labelledby="sql-heading" hidden>
-            <div class="panel-head">
-              <h3 id="sql-heading">Generated SQL</h3>
-              <button id="copy-sql" class="text-btn" type="button">Copy</button>
-            </div>
-            <pre id="sql"><code></code></pre>
-          </section>
-
-          <!-- STATS -->
-          <div id="stats-row" class="stats-row" role="status" aria-live="polite" hidden>
-            <div class="stat">
-              <span id="rows" class="stat-value">0</span>
-              <span class="stat-label">Rows</span>
-            </div>
-            <div class="stat">
-              <span id="time" class="stat-value">0 s</span>
-              <span class="stat-label">Execution</span>
-            </div>
-          </div>
-
-          <!-- AI INSIGHT -->
-          <section
-            id="insight-panel"
-            class="panel insight"
-            aria-labelledby="insight-heading"
-            hidden
-          >
-            <div class="panel-head">
-              <h3 id="insight-heading">AI Insight</h3>
-            </div>
-            <p id="insightText"></p>
-          </section>
-
-          <!-- CHART -->
-          <section id="chart-panel" class="panel" aria-labelledby="chart-title" hidden>
-            <div class="panel-head">
-              <h3 id="chart-title">Analytics</h3>
-            </div>
-            <div id="chart-container">
-              <canvas id="chart" role="img" aria-label="Chart of the query results"></canvas>
-            </div>
-          </section>
-
-          <!-- KPI -->
-          <section id="kpi-panel" class="panel" aria-labelledby="kpi-heading" hidden>
-            <div class="panel-head">
-              <h3 id="kpi-heading">Result</h3>
-            </div>
-            <div class="kpi-display">
-              <h1 id="kpi-value">0</h1>
-              <p id="kpi-label">Metric</p>
-            </div>
-          </section>
-
-          <!-- RESULTS TABLE -->
-          <section
-            id="results-panel"
-            class="panel"
-            aria-labelledby="results-heading"
-            hidden
-          >
-            <div class="panel-head">
-              <h3 id="results-heading">Results</h3>
-              <button id="export-csv" class="text-btn" type="button">Export CSV</button>
-            </div>
-            <div id="table-container"></div>
-          </section>
-
-          <!-- PAGINATION -->
-          <nav id="pagination" class="pagination" aria-label="Results pages" hidden>
-            <button id="prevBtn" type="button">← Previous</button>
-            <span id="pageNo"></span>
-            <button id="nextBtn" type="button">Next →</button>
-          </nav>
-
-          <!-- EMPTY STATE -->
-          <div id="empty-state" class="empty-state">
-            <p class="empty-title">Ask a question to begin</p>
-            <p class="empty-sub">
-              Type your question above, or reuse one from your recent queries.
-            </p>
-          </div>
-        </main>
     </div>
+  </header>
 
-    <!-- ================= SCRIPTS ================= -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="{% static 'js/api.js' %}"></script>
-    <script src="{% static 'js/chartt.js' %}"></script>
-    <script src="{% static 'js/app.js' %}"></script>
-    <script src="{% static 'js/auth.js' %}" defer></script>
-    <script src="{% static 'js/account.js' %}" defer></script>
-  </body>
+  <div class="app">
+    <main class="main">
+      <!-- DATABASE CONNECTION SELECTOR -->
+      <section class="panel connection-panel" aria-label="Database connection">
+        <label for="connection-select">Database</label>
+
+        <select id="connection-select" required>
+          <option value="">Loading saved connections...</option>
+        </select>
+
+        <div class="connection-meta">
+          <p id="connection-status" aria-live="polite">
+            Choose a saved database before running a query.
+          </p>
+
+          <a class="text-btn" href="/api/db-conn-ui/">Manage connections</a>
+        </div>
+      </section>
+
+      <!-- ASK FORM -->
+      <form id="ask-form" class="ask-form">
+        {% csrf_token %}
+
+        <label class="visually-hidden" for="question">
+          Ask a question about your data
+        </label>
+
+        <textarea id="question" rows="1" placeholder="e.g. How many records are in each table?" autocomplete="off"
+          spellcheck="false"></textarea>
+
+        <div class="ask-actions">
+          <span class="hint">
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run
+          </span>
+
+          <button id="clear-btn" type="button" class="btn-ghost">Clear</button>
+
+          <button id="ask-btn" type="submit" class="btn-primary">
+            <span id="ask-btn-label">Run</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- RECENT QUERIES (this database) -->
+      <section class="recent" aria-labelledby="history-heading" id="history-section">
+        <h2 id="history-heading">Recent queries</h2>
+
+        <ul id="history-list" class="history-list">
+          <li class="empty-hint">Recent queries will appear here.</li>
+        </ul>
+      </section>
+
+      <!-- ERROR -->
+      <section id="error-panel" class="panel" role="alert" aria-live="assertive" hidden>
+        <div class="error-box">
+          <strong>Something went wrong</strong>
+          <p id="error-message"></p>
+        </div>
+      </section>
+
+      <!-- LOADING SKELETON -->
+      <div id="loading" class="loading" aria-hidden="true" hidden>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-block"></div>
+        <div class="skeleton skeleton-block short"></div>
+      </div>
+
+      <!-- SQL -->
+      <section id="sql-panel" class="panel" aria-labelledby="sql-heading" hidden>
+        <div class="panel-head">
+          <h3 id="sql-heading">Generated SQL</h3>
+          <button id="copy-sql" class="text-btn" type="button">Copy</button>
+        </div>
+        <pre id="sql"><code></code></pre>
+      </section>
+
+      <!-- STATS -->
+      <div id="stats-row" class="stats-row" role="status" aria-live="polite" hidden>
+        <div class="stat">
+          <span id="rows" class="stat-value">0</span>
+          <span class="stat-label">Rows</span>
+        </div>
+        <div class="stat">
+          <span id="time" class="stat-value">0 s</span>
+          <span class="stat-label">Execution</span>
+        </div>
+      </div>
+
+      <!-- AI INSIGHT -->
+      <section id="insight-panel" class="panel insight" aria-labelledby="insight-heading" hidden>
+        <div class="panel-head">
+          <h3 id="insight-heading">AI Insight</h3>
+        </div>
+        <p id="insightText"></p>
+      </section>
+
+      <!-- CHART -->
+      <section id="chart-panel" class="panel" aria-labelledby="chart-title" hidden>
+        <div class="panel-head">
+          <h3 id="chart-title">Analytics</h3>
+        </div>
+        <div id="chart-container">
+          <canvas id="chart" role="img" aria-label="Chart of the query results"></canvas>
+        </div>
+      </section>
+
+      <!-- KPI -->
+      <section id="kpi-panel" class="panel" aria-labelledby="kpi-heading" hidden>
+        <div class="panel-head">
+          <h3 id="kpi-heading">Result</h3>
+        </div>
+        <div class="kpi-display">
+          <h1 id="kpi-value">0</h1>
+          <p id="kpi-label">Metric</p>
+        </div>
+      </section>
+
+      <!-- RESULTS TABLE -->
+      <section id="results-panel" class="panel" aria-labelledby="results-heading" hidden>
+        <div class="panel-head">
+          <h3 id="results-heading">Results</h3>
+          <button id="export-csv" class="text-btn" type="button">Export CSV</button>
+        </div>
+        <div id="table-container"></div>
+      </section>
+
+      <!-- PAGINATION -->
+      <nav id="pagination" class="pagination" aria-label="Results pages" hidden>
+        <button id="prevBtn" type="button">← Previous</button>
+        <span id="pageNo"></span>
+        <button id="nextBtn" type="button">Next →</button>
+      </nav>
+
+      <!-- EMPTY STATE -->
+      <div id="empty-state" class="empty-state">
+        <p class="empty-title">Ask a question to begin</p>
+        <p class="empty-sub">
+          Type your question above, or reuse one from your recent queries.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/chartt.js' %}"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}" defer></script>
+  <script src="{% static 'js/account.js' %}" defer></script>
+</body>
+
 </html>

@@ -1,258 +1,245 @@
-{% load static %}<!doctype html>
+{% load static %}
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Connect your database to the AI SQL Assistant and ask questions in plain English."
-    />
 
-    <title>Connect Database | AI SQL Assistant</title>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Connect your database to the AI SQL Assistant and ask questions in plain English." />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+  <title>Connect Database | AI SQL Assistant</title>
 
-    <!-- connect_database.css includes the shared design system, so style.css is not needed here -->
-    <link rel="stylesheet" href="{% static 'css/connect_database.css' %}" />
-  </head>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
 
-  <body>
-    <!-- ================= HEADER ================= -->
-    <header class="app-header">
-      <div class="header-inner">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">SQL</span>
-          <div>
-            <h1>AI SQL Assistant</h1>
-            <p>Ask questions in plain English</p>
-          </div>
+  <!-- connect_database.css includes the shared design system, so style.css is not needed here -->
+  <link rel="stylesheet" href="{% static 'css/connect_database.css' %}" />
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">SQL</span>
+        <div>
+          <h1>AI SQL Assistant</h1>
+          <p>Ask questions in plain English</p>
         </div>
+      </div>
 
-        <div class="header-actions">
-          <nav class="top-nav" aria-label="Pages">
-            <a class="nav-btn" href="/api/sql-exe/">Assistant</a>
-            <a class="nav-btn" href="/api/dash/">Dashboard</a>
-            <a class="nav-btn active" href="/api/db-conn-ui/" aria-current="page">Connections</a>
-          </nav>
+      <div class="header-actions">
+        <time id="menu-clock" class="menu-clock"></time>
 
-          <div class="account-menu">
-            <button
-              type="button"
-              id="account-toggle"
-              class="account-toggle"
-              aria-expanded="false"
-              aria-controls="account-dropdown"
-              aria-haspopup="true"
-            >
-              <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
-              <span id="navbar-username">Loading…</span>
-              <span class="caret" aria-hidden="true">▾</span>
-            </button>
+        <nav class="top-nav" aria-label="Pages">
+          <a class="nav-btn" href="/api/sql-exe/">Assistant</a>
+          <a class="nav-btn" href="/api/dash/">Dashboard</a>
+          <a class="nav-btn active" href="/api/db-conn-ui/" aria-current="page">Connections</a>
+        </nav>
 
-            <div id="account-dropdown" class="account-dropdown" hidden>
-              <a href="/api/sql-exe/">Back to Assistant</a>
-              <button type="button" id="logout-button">Logout</button>
-            </div>
+        <div class="account-menu">
+          <button type="button" id="account-toggle" class="account-toggle" aria-expanded="false"
+            aria-controls="account-dropdown" aria-haspopup="true">
+            <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
+            <span id="navbar-username">Loading…</span>
+            <span class="caret" aria-hidden="true">▾</span>
+          </button>
+
+          <div id="account-dropdown" class="account-dropdown" hidden>
+            <a href="/api/sql-exe/">Back to Assistant</a>
+            <button type="button" id="logout-button">Logout</button>
           </div>
         </div>
       </div>
-    </header>
-
-    <div class="app">
-      <main class="connection-page">
-        <!-- ================= INTRO ================= -->
-        <header class="connection-header">
-          <h2>Connect your database</h2>
-          <p>
-            Link a database to the AI SQL Assistant, then ask questions in
-            natural language and get answers back as SQL, charts and tables.
-          </p>
-        </header>
-
-        <div class="connection-layout">
-          <!-- ================= FORM ================= -->
-          <section class="connection-card" aria-label="New connection">
-            <form id="connection-form">
-              {% csrf_token %}
-
-              <!-- Step 1 -->
-              <fieldset class="form-section">
-                <legend class="section-head">
-                  <span class="section-num" aria-hidden="true">1</span>
-                  <span>
-                    <span class="section-title">Connection</span>
-                    <span class="section-desc">Name it and choose the database type.</span>
-                  </span>
-                </legend>
-
-                <div class="connection-form-grid">
-                  <div class="form-group">
-                    <label for="connection-name">Connection name</label>
-                    <input
-                      type="text"
-                      id="connection-name"
-                      name="name"
-                      placeholder="e.g. My Project Database"
-                      maxlength="500"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="db-type">Database type</label>
-                    <select id="db-type" name="db_type" required>
-                      <option value="postgresql">PostgreSQL</option>
-                      <option value="mysql">MySQL</option>
-                      <option value="sqlite">SQLite</option>
-                    </select>
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- Step 2 -->
-              <fieldset class="form-section">
-                <legend class="section-head">
-                  <span class="section-num" aria-hidden="true">2</span>
-                  <span>
-                    <span class="section-title">Server</span>
-                    <span class="section-desc">Where your database is running.</span>
-                  </span>
-                </legend>
-
-                <div class="connection-form-grid grid-server">
-                  <div class="form-group">
-                    <label for="db-host">Host</label>
-                    <input
-                      type="text"
-                      id="db-host"
-                      name="host"
-                      placeholder="localhost"
-                      maxlength="255"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="db-port">Port</label>
-                    <input
-                      type="number"
-                      id="db-port"
-                      name="port"
-                      value="5432"
-                      min="1"
-                      max="65535"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group full-width">
-                    <label for="db-name">Database name</label>
-                    <input
-                      type="text"
-                      id="db-name"
-                      name="database"
-                      placeholder="e.g. ai_sql_db"
-                      maxlength="255"
-                      required
-                    />
-                  </div>
-                </div>
-              </fieldset>
-
-              <!-- Step 3 -->
-              <fieldset class="form-section">
-                <legend class="section-head">
-                  <span class="section-num" aria-hidden="true">3</span>
-                  <span>
-                    <span class="section-title">Credentials</span>
-                    <span class="section-desc">A read-only account is recommended.</span>
-                  </span>
-                </legend>
-
-                <div class="connection-form-grid">
-                  <div class="form-group">
-                    <label for="db-username">Username</label>
-                    <input
-                      type="text"
-                      id="db-username"
-                      name="username"
-                      placeholder="e.g. postgres"
-                      maxlength="255"
-                      autocomplete="username"
-                      required
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="db-password">Password</label>
-                    <input
-                      type="password"
-                      id="db-password"
-                      name="password"
-                      placeholder="Enter database password"
-                      autocomplete="new-password"
-                      required
-                    />
-                  </div>
-                </div>
-              </fieldset>
-
-              <div
-                id="connection-message"
-                class="connection-message"
-                role="status"
-                aria-live="polite"
-              ></div>
-
-              <div class="connection-actions">
-                <button type="submit" id="connect-button" class="primary-button">
-                  Test &amp; save connection
-                </button>
-
-                <a href="/api/sql-exe/" class="secondary-button">Back to Assistant</a>
-              </div>
-            </form>
-          </section>
-
-          <!-- ================= SIDE NOTE ================= -->
-          <aside class="connection-note" aria-label="Security notes">
-            <h3>Before you connect</h3>
-            <ul>
-              <li>
-                Your database password is encrypted on the server before it is
-                stored.
-              </li>
-              <li>
-                Use an account with <strong>read-only</strong> permissions
-                where possible.
-              </li>
-              <li>
-                The connection is tested first, and saved only if it succeeds.
-              </li>
-            </ul>
-          </aside>
-        </div>
-
-        <!-- ================= SAVED CONNECTIONS ================= -->
-        <section class="saved-connections" aria-labelledby="saved-heading">
-          <h2 id="saved-heading">Your saved connections</h2>
-
-          <div id="saved-connections-list" aria-live="polite">
-            Loading saved connections...
-          </div>
-        </section>
-      </main>
     </div>
+  </header>
 
-    <script src="{% static 'js/api.js' %}"></script>
-    <script src="{% static 'js/connect_database.js' %}"></script>
-    <script src="{% static 'js/auth.js' %}" defer></script>
-    <script src="{% static 'js/account.js' %}" defer></script>
-  </body>
+  <nav class="desktop-icons" aria-label="Shortcuts">
+    <a href="/api/sql-exe/"><svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="8" y="6" width="32" height="27" rx="3" />
+        <path d="M15 14l6 5-6 5M25 25h8" />
+        <path d="M12 33l-3 9h30l-3-9" />
+      </svg><span>Assistant</span></a>
+    <a href="/api/dash/"><svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="8" width="36" height="32" rx="3" />
+        <path d="M14 33V24M24 33V16M34 33V21" />
+      </svg><span>Dashboard</span></a>
+    <a href="/api/db-conn-ui/"><svg viewBox="0 0 48 48" aria-hidden="true">
+        <ellipse cx="24" cy="11" rx="15" ry="5" />
+        <path d="M9 11v26c0 3 7 5 15 5s15-2 15-5V11M9 24c0 3 7 5 15 5s15-2 15-5" />
+      </svg><span>Databases</span></a>
+    <a href="/api/history-ui/"><svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 12h13l4 5h19v23H6z" />
+        <circle cx="24" cy="28" r="7" />
+        <path d="M24 24v4h4" />
+      </svg><span>History</span></a>
+  </nav>
+
+  <div class="app">
+    <main class="connection-page">
+      <!-- ================= INTRO ================= -->
+      <header class="connection-header">
+        <h2>Connect your database</h2>
+        <p>
+          Link a database to the AI SQL Assistant, then ask questions in
+          natural language and get answers back as SQL, charts and tables.
+        </p>
+      </header>
+
+      <div class="connection-layout">
+        <!-- ================= FORM ================= -->
+        <section class="connection-card" aria-label="New connection">
+          <form id="connection-form">
+            {% csrf_token %}
+            <div class="win-bar" aria-hidden="true"><i></i><i></i><span>new_connection.db</span></div>
+
+            <!-- Step 1 -->
+            <fieldset class="form-section">
+              <legend class="section-head">
+                <span class="section-num" aria-hidden="true">1</span>
+                <span>
+                  <span class="section-title">Connection</span>
+                  <span class="section-desc">Name it and choose the database type.</span>
+                </span>
+              </legend>
+
+              <div class="connection-form-grid">
+                <div class="form-group">
+                  <label for="connection-name">Connection name</label>
+                  <input type="text" id="connection-name" name="name" placeholder="e.g. My Project Database"
+                    maxlength="500" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="db-type">Database type</label>
+                  <select id="db-type" name="db_type" required>
+                    <option value="postgresql">PostgreSQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="sqlite">SQLite</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 2 -->
+            <fieldset class="form-section">
+              <legend class="section-head">
+                <span class="section-num" aria-hidden="true">2</span>
+                <span>
+                  <span class="section-title">Server</span>
+                  <span class="section-desc">Where your database is running.</span>
+                </span>
+              </legend>
+
+              <div class="connection-form-grid grid-server">
+                <div class="form-group">
+                  <label for="db-host">Host</label>
+                  <input type="text" id="db-host" name="host" placeholder="localhost" maxlength="255" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="db-port">Port</label>
+                  <input type="number" id="db-port" name="port" value="5432" min="1" max="65535" required />
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="db-name">Database name</label>
+                  <input type="text" id="db-name" name="database" placeholder="e.g. ai_sql_db" maxlength="255"
+                    required />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Step 3 -->
+            <fieldset class="form-section">
+              <legend class="section-head">
+                <span class="section-num" aria-hidden="true">3</span>
+                <span>
+                  <span class="section-title">Credentials</span>
+                  <span class="section-desc">A read-only account is recommended.</span>
+                </span>
+              </legend>
+
+              <div class="connection-form-grid">
+                <div class="form-group">
+                  <label for="db-username">Username</label>
+                  <input type="text" id="db-username" name="username" placeholder="e.g. postgres" maxlength="255"
+                    autocomplete="username" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="db-password">Password</label>
+                  <input type="password" id="db-password" name="password" placeholder="Enter database password"
+                    autocomplete="new-password" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <div id="connection-message" class="connection-message" role="status" aria-live="polite"></div>
+
+            <div class="connection-actions">
+              <button type="submit" id="connect-button" class="primary-button">
+                Test &amp; save connection
+              </button>
+
+              <a href="/api/sql-exe/" class="secondary-button">Back to Assistant</a>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================= SIDE NOTE ================= -->
+        <aside class="connection-note" aria-label="Security notes">
+          <h3>Before you connect</h3>
+          <ul>
+            <li>
+              Your database password is encrypted on the server before it is
+              stored.
+            </li>
+            <li>
+              Use an account with <strong>read-only</strong> permissions
+              where possible.
+            </li>
+            <li>
+              The connection is tested first, and saved only if it succeeds.
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <!-- ================= SAVED CONNECTIONS ================= -->
+      <section class="saved-connections" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Your saved connections</h2>
+
+        <div id="saved-connections-list" aria-live="polite">
+          Loading saved connections...
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/connect_database.js' %}"></script>
+  <script src="{% static 'js/auth.js' %}" defer></script>
+  <script src="{% static 'js/account.js' %}" defer></script>
+  <script>
+    (function () {
+      const el = document.getElementById("menu-clock");
+      function tick() {
+        const d = new Date();
+        el.textContent =
+          d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) +
+          "  " +
+          d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      }
+      tick();
+      setInterval(tick, 10000);
+    })();
+  </script>
+</body>
+
 </html>

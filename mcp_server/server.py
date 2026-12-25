@@ -83,8 +83,7 @@ def  get_relationships() -> list[dict]:
 def retrieve_schema(question: str) -> dict:
     """Retrieve relevant database schema using
     semantic search for a natural language question."""
-    schema=load_schema()
-
+  
 
 
 
