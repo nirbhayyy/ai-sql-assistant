@@ -5,6 +5,54 @@ from sqlalchemy import inspect
 from sqlglot.optimizer.qualify import qualify
 from sqlglot.errors import OptimizeError,SqlglotError
 
+
+ALLOWED_FUNCTIONS = {
+    # Aggregation
+    "COUNT",
+    "SUM",
+    "AVG",
+    "MIN",
+    "MAX",
+
+    # Mathematical
+    "ROUND",
+    "ABS",
+    "CEIL",
+    "FLOOR",
+
+    # String
+    "LOWER",
+    "UPPER",
+    "LENGTH",
+    "TRIM",
+    "CONCAT",
+    "SUBSTRING",
+
+    # Date and time
+    "DATE_TRUNC",
+    "TIMESTAMP_TRUNC",
+    "EXTRACT",
+    "CURRENT_DATE",
+    "CURRENT_TIMESTAMP",
+
+    # Null handling
+    "COALESCE",
+    "NULLIF",
+
+    # Conversion and conditional
+    "CAST",
+    "CASE",
+    "IF",
+
+    # Window functions
+    "ROW_NUMBER",
+    "RANK",
+    "DENSE_RANK",
+    "LAG",
+    "LEAD"
+}
+
+
 def is_sql_safe(sql:str)->tuple[bool,str]:
     if not sql or not sql.strip():
         return False,'SQL is empty'
@@ -177,3 +225,30 @@ def validate_columns(sql:str,scema:dict)->tuple[bool,str]:
 
     except SqlglotError:
          return False, "SQL validation failed"
+
+
+def validate_function(sql:str)->tuple[bool,str]:
+    status,message =is_sql_safe(sql)
+
+    if not status:
+        return False, message
+
+    try:
+        parsed=sqlglot.parse_one(sql,read='postgres')
+
+        for function in parsed.find_all(exp.Func):
+            if isinstance(function,exp.Anonymous):
+                function_name=function.name.upper()
+
+            else:
+                function_name=function.sql_name().upper()
+
+
+            if function_name not in ALLOWED_FUNCTIONS:
+                return False,(
+                    f"Unauthorized function: {function_name}"
+                )
+
+        return True, "All functions are authorized"
+    except SqlglotError:
+        return False,"SQL function validation failed"
