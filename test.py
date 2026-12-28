@@ -1,11 +1,13 @@
-import os
-from dotenv import load_dotenv
+from mcp_server.sql_validator import extract_columns
+from pprint import pprint
 
-load_dotenv()
+query = """
+SELECT c.name, SUM(o.quantity) AS total
+FROM customers c
+JOIN orders o ON c.c_id = o.c_id
+WHERE c.city = 'Pune'
+GROUP BY c.name
+ORDER BY total DESC
+"""
 
-DB_ENCRYPTION_KEY = os.getenv("DB_ENCRYPTION_KEY")
-
-if not DB_ENCRYPTION_KEY:
-    raise ValueError("DB_ENCRYPTION_KEY is missing from environment variables")
-
-print("Encryption key loaded:", bool(DB_ENCRYPTION_KEY))
+pprint(extract_columns(query))
