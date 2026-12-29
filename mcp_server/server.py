@@ -16,7 +16,8 @@ from RAG.database_connection import (
 )
 
 from RAG.hybrid.retriever import HybridRetriever
-
+from mcp_server.sql_executor import execute_sql as run_sql
+from mcp_server.sql_validator import build_validation_schema
 
 # Initialize MCP server
 mcp = FastMCP("AI SQL Assistant")
@@ -159,6 +160,21 @@ def retrieve_schema(
         ]
     }
 
+@mcp.tool()
+def execute_sql(sql:str)->dict:
+    """
+    Execute a validated PostgreSQL SELECT query.
 
+    Retrieve the relevant database schema before generating SQL.
+    Only authorized tables, columns and functions are allowed.
+
+    Returns column names, query results, row count,
+    truncation status and execution time.
+    """
+    allow_tables=set(list_tables())
+    schema=build_validation_schema(engine,allow_tables)
+
+    return run_sql(sql,schema)
+      
 if __name__ == "__main__":
     mcp.run(transport="streamable-http")
