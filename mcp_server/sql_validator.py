@@ -252,3 +252,18 @@ def validate_function(sql:str)->tuple[bool,str]:
         return True, "All functions are authorized"
     except SqlglotError:
         return False,"SQL function validation failed"
+
+
+def validate_sql(sql:str,schema:dict)->tuple[bool,str]:
+    status,message=validate_function(sql)
+
+    if not status:
+        return False ,message
+
+    status,message = validate_columns(sql,schema)
+
+    if not status:
+        return False,message
+
+    return True ,'All sql Validation passed'
+

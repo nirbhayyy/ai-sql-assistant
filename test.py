@@ -1,30 +1,66 @@
-from mcp_server.sql_validator import validate_function
+from sqlalchemy import inspect
+
+from mcp_server.database import engine
+
+from mcp_server.sql_validator import (
+    validate_sql,
+    build_validation_schema,
+    validate_table,
+    validate_columns,
+)
+
+from RAG.database_connection import EXCLUDED_TABLES
+
+inspector = inspect(engine)
+
+allowed_tables = {
+    table
+    for table in inspector.get_table_names(
+        schema="public"
+    )
+    if table not in EXCLUDED_TABLES
+}
+
+schema = build_validation_schema(
+    engine,
+    allowed_tables
+)
 
 queries = [
-    "SELECT COUNT(*) FROM customers",
+    "SELECT * FROM customers",
+
+    "SELECT name FROM customers",
+
+    "SELECT salary FROM customers",
+
+    "SELECT * FROM auth_user",
 
     "SELECT SUM(quantity) FROM orders",
 
-    "SELECT AVG(price) FROM products",
+    "SELECT pg_sleep(100) FROM customers",
 
-    "SELECT UPPER(name) FROM customers",
+    "DELETE FROM customers",
 
-    "SELECT DATE_TRUNC('month', order_date) FROM orders",
+    "SELECT * FROM customers; DROP TABLE customers",
 
-    "SELECT pg_sleep(100)",
-
-    "SELECT pg_read_file('example.txt')",
-
-    "SELECT unknown_function(name) FROM customers",
-
-    "SELECT name FROM customers"
+    """
+    SELECT c.name, SUM(o.quantity) AS total
+    FROM customers c
+    JOIN orders o ON c.c_id = o.c_id
+    GROUP BY c.name
+    ORDER BY total DESC
+    """
 ]
 
 for query in queries:
 
-    status, message = validate_function(query)
+    status, message = validate_sql(
+        query,
+        schema
+    )
 
     print("Query:", query)
     print("Status:", status)
     print("Message:", message)
-    print("-" * 50)
+    print("-" * 60)
+
