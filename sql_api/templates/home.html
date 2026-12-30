@@ -3,387 +3,136 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="AI SQL Assistant turns plain-English questions into SQL, runs them on your database, and shows the results as tables, charts and insights."
-    />
-
+    <meta name="description" content="AI SQL Assistant turns plain-English questions into SQL, runs them on your database, and shows the results as tables, charts and insights." />
     <title>AI SQL Assistant | Ask your database in plain English</title>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- home.css includes the shared design system -->
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="{% static 'css/home.css' %}" />
   </head>
-
   <body>
-    <!-- ================= HEADER ================= -->
-    <header class="app-header">
-      <div class="header-inner">
-        <a class="brand" href="/" aria-label="AI SQL Assistant home">
-          <span class="brand-mark" aria-hidden="true">SQL</span>
-          <span>
-            <span class="brand-name">AI SQL Assistant</span>
-            <span class="brand-tag">Ask questions in plain English</span>
-          </span>
-        </a>
-
-        <div class="header-actions">
-          <nav class="top-nav" aria-label="Sections">
-            <a class="nav-btn" href="#features">Features</a>
-            <a class="nav-btn" href="#how">How it works</a>
-            <a class="nav-btn" href="#security">Security</a>
-            <a class="nav-btn" href="#faq">FAQ</a>
-          </nav>
-
-          <!-- Visitors -->
-          <div class="auth-buttons" data-auth="guest">
-            <a class="btn-ghost" href="/api/login-page/">Log in</a>
-            <a class="btn-primary" href="/api/reg-page/">Register</a>
-          </div>
-
-          <!-- Signed-in users -->
-          <div class="auth-buttons" data-auth="user">
-            <a class="btn-primary" href="/api/sql-exe/">Open Assistant</a>
-
-            <div class="account-menu">
-              <button
-                type="button"
-                id="account-toggle"
-                class="account-toggle"
-                aria-expanded="false"
-                aria-controls="account-dropdown"
-                aria-haspopup="true"
-              >
-                <span class="user-avatar" id="user-avatar" aria-hidden="true">U</span>
-                <span id="navbar-username">Account</span>
-                <span class="caret" aria-hidden="true">▾</span>
-              </button>
-
-              <div id="account-dropdown" class="account-dropdown" hidden>
-                <a href="/api/sql-exe/">Assistant</a>
-                <a href="/api/dash/">Dashboard</a>
-                <a href="/api/db-conn-ui//">Connections</a>
-                <button type="button" id="logout-button">Logout</button>
-              </div>
+    <header class="wrap">
+      <div class="titlebar" aria-hidden="true"><span>C:\WINDOWS\system32\cmd.exe - AI SQL Assistant</span><span class="winbtn"><i>_</i><i>&#9633;</i><i>&times;</i></span></div>
+      <div class="bar">
+        <a class="brand" href="/">AI_SQL.EXE</a>
+        <nav aria-label="Sections"><a href="#features"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg>Features</a><a href="#modules"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg>Modules</a><a href="#how"><svg class="px" viewBox="0 0 9 5" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/></svg>How it works</a><a href="#security"><svg class="px" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/></svg>Security</a><a href="#faq"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg>FAQ</a></nav>
+        <div class="auth" data-auth="guest">
+          <a class="btn btn-dark" href="/api/login-page/">Log in</a>
+          <a class="btn btn-orange" href="/api/reg-page/">Register</a>
+        </div>
+        <div class="auth" data-auth="user">
+          <div class="account-menu">
+            <button type="button" id="account-toggle" class="btn btn-dark" aria-expanded="false" aria-controls="account-dropdown" aria-haspopup="true">
+              <span id="user-avatar" aria-hidden="true">U</span>
+              <span id="navbar-username">Account</span> &#9662;
+            </button>
+            <div id="account-dropdown" class="account-dropdown" hidden>
+              <a href="/api/sql-exe/">Assistant</a>
+              <a href="/api/dash/">Dashboard</a>
+              <a href="/api/db-conn-ui/">Connections</a>
+              <button type="button" id="logout-button">Logout</button>
             </div>
           </div>
         </div>
       </div>
     </header>
 
-    <main>
-      <!-- ================= HERO ================= -->
-      <section class="wrap hero">
-        <div class="hero-copy">
-          <span class="eyebrow">Natural language → SQL</span>
-
-          <h1>Ask your database anything, <em>in plain English.</em></h1>
-
-          <p class="lead">
-            Type a question. AI SQL Assistant writes the SQL, runs it on your
-            database, and shows the answer as a table, a chart and a short
-            insight, with the query right there for you to check.
-          </p>
-
-          <div class="hero-cta" data-auth="guest">
-            <a class="btn-primary btn-lg" href="/api/reg-page/">Create your account</a>
-            <a class="btn-ghost btn-lg" href="/api/login-page/">Log in</a>
-          </div>
-
-          <div class="hero-cta" data-auth="user">
-            <a class="btn-primary btn-lg" href="/api/sql-exe/">Open Assistant</a>
-            <a class="btn-ghost btn-lg" href="/api/db-conn-ui/">Connect a database</a>
-          </div>
-
-          <ul class="hero-points">
-            <li>PostgreSQL, MySQL and SQLite</li>
-            <li>See and copy every query</li>
-            <li>Export results to CSV</li>
-          </ul>
+    <main class="wrap">
+      <p class="boot" aria-hidden="true">AI SQL Assistant [PostgreSQL | MySQL | SQLite]<br>Type a question in plain English and press Ctrl+Enter.</p>
+      <section class="hero">
+        <div>
+          <span class="kicker">C:\SQL&gt; ask --plain-english</span>
+          <h1>Ask your database anything, in plain English.<span class="blink">_</span></h1>
         </div>
-
-        <!-- Static illustration of the product -->
-        <div class="demo" role="img" aria-label="Example: the question 'Count customers in each city' produces a SQL query and a bar chart of results">
-          <div class="demo-top">
-            <span class="demo-label">Example</span>
-            <span class="demo-time">0.014 s</span>
+        <div>
+          <p>Type a question. AI SQL Assistant writes the SQL, runs it on your database, and shows the answer as a table, a chart and a short insight, with the query right there for you to check.</p>
+          <div class="cta-row" data-auth="guest">
+            <a class="btn btn-orange" href="/api/reg-page/">Create your account &rsaquo;</a>
+            <a class="btn btn-line" href="/api/login-page/">Log in</a>
           </div>
-
-          <div class="demo-question">
-            <span>Count customers in each city</span>
-            <span class="demo-run">Run</span>
+          <div class="cta-row" data-auth="user">
+            <a class="btn btn-orange" href="/api/sql-exe/">Open Assistant &rsaquo;</a>
+            <a class="btn btn-line" href="/api/db-conn-ui/">Connect a database</a>
           </div>
-
-          <pre><code><span class="sql-kw">SELECT</span> city, <span class="sql-kw">COUNT</span>(*) <span class="sql-kw">AS</span> total
-<span class="sql-kw">FROM</span> customers
-<span class="sql-kw">GROUP BY</span> city
-<span class="sql-kw">ORDER BY</span> total <span class="sql-kw">DESC</span>;</code></pre>
-
-          <div class="bars">
-            <div class="bar-row"><span>Mumbai</span><span class="bar" style="--w: 100%"></span><b>412</b></div>
-            <div class="bar-row"><span>Delhi</span><span class="bar" style="--w: 86%"></span><b>356</b></div>
-            <div class="bar-row"><span>Bengaluru</span><span class="bar" style="--w: 72%"></span><b>298</b></div>
-            <div class="bar-row"><span>Chennai</span><span class="bar" style="--w: 44%"></span><b>182</b></div>
-          </div>
-
-          <p class="demo-insight">
-            <strong>Insight</strong> Mumbai has the most customers, about 1.2×
-            the next city.
-          </p>
         </div>
       </section>
 
-      <!-- ================= WORKS WITH ================= -->
-      <section class="wrap works-with" aria-label="Supported databases">
-        <span class="works-label">Works with</span>
-        <span class="tag tag-1">PostgreSQL</span>
-        <span class="tag tag-2">MySQL</span>
-        <span class="tag tag-3">SQLite</span>
-        <span class="tag tag-4">Your own saved connections</span>
-      </section>
+      <div class="scene"><svg viewBox="0 0 1060 368" shape-rendering="crispEdges" role="img" aria-label="How it works: connect a database, ask a question, get SQL, see a chart and an insight, export to CSV"><path transform="translate(70,30)" d="M0 36h8v4h80v-4h8v-16h-8v-8h-16v-8h-8V0H36v4h-8v8H12v8H0z" fill="none" stroke="#1b8c3a" stroke-width="2"/><path transform="translate(470,12)" d="M0 36h8v4h80v-4h8v-16h-8v-8h-16v-8h-8V0H36v4h-8v8H12v8H0z" fill="none" stroke="#1b8c3a" stroke-width="2"/><path transform="translate(980,34)" d="M0 36h8v4h80v-4h8v-16h-8v-8h-16v-8h-8V0H36v4h-8v8H12v8H0z" fill="none" stroke="#1b8c3a" stroke-width="2"/><rect x="32" y="260" width="92" height="32" fill="#000" stroke="#33ff66" stroke-width="2"/><rect x="40" y="256" width="76" height="4" fill="#33ff66"/><rect x="44" y="272" width="8" height="8" fill="#33ff66"/><rect x="60" y="274" width="48" height="4" fill="#1b8c3a"/><rect x="32" y="222" width="92" height="32" fill="#000" stroke="#33ff66" stroke-width="2"/><rect x="40" y="218" width="76" height="4" fill="#33ff66"/><rect x="44" y="234" width="8" height="8" fill="#33ff66"/><rect x="60" y="236" width="48" height="4" fill="#1b8c3a"/><rect x="32" y="184" width="92" height="32" fill="#000" stroke="#33ff66" stroke-width="2"/><rect x="40" y="180" width="76" height="4" fill="#33ff66"/><rect x="44" y="196" width="8" height="8" fill="#ffb000"/><rect x="60" y="198" width="48" height="4" fill="#1b8c3a"/><rect x="142" y="250" width="4" height="4" fill="#ffb000"/><rect x="150" y="250" width="4" height="4" fill="#ffb000"/><rect x="158" y="250" width="4" height="4" fill="#ffb000"/><rect x="162" y="244" width="4" height="4" fill="#ffb000"/><rect x="166" y="250" width="4" height="4" fill="#ffb000"/><rect x="162" y="256" width="4" height="4" fill="#ffb000"/><path d="M184 150h116v8h8v56h-8v8h-60v12h-8v10h-12v-22h-36v-8h-8v-56h8z" fill="#000" stroke="#33ff66" stroke-width="2"/><text x="242" y="205" fill="#33ff66" font-size="44" text-anchor="middle">?</text><rect x="208" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="213" y="283" width="12" height="4" fill="#33ff66"/><rect x="213" y="291" width="4" height="4" fill="#33ff66"/><rect x="221" y="291" width="4" height="4" fill="#33ff66"/><rect x="232" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="237" y="283" width="12" height="4" fill="#33ff66"/><rect x="237" y="291" width="4" height="4" fill="#33ff66"/><rect x="245" y="291" width="4" height="4" fill="#33ff66"/><rect x="256" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="261" y="283" width="12" height="4" fill="#33ff66"/><rect x="261" y="291" width="4" height="4" fill="#33ff66"/><rect x="269" y="291" width="4" height="4" fill="#33ff66"/><rect x="324" y="250" width="4" height="4" fill="#ffb000"/><rect x="332" y="250" width="4" height="4" fill="#ffb000"/><rect x="340" y="250" width="4" height="4" fill="#ffb000"/><rect x="344" y="244" width="4" height="4" fill="#ffb000"/><rect x="348" y="250" width="4" height="4" fill="#ffb000"/><rect x="344" y="256" width="4" height="4" fill="#ffb000"/><rect x="366" y="150" width="190" height="132" fill="#000" stroke="#33ff66" stroke-width="2"/><rect x="366" y="150" width="190" height="22" fill="#33ff66"/><rect x="374" y="157" width="8" height="8" fill="#000"/><rect x="388" y="157" width="8" height="8" fill="#000"/><text x="380" y="198" fill="#33ff66" font-size="13" text-anchor="start">SELECT city,</text><text x="380" y="218" fill="#33ff66" font-size="13" text-anchor="start">  COUNT(*)</text><text x="380" y="238" fill="#33ff66" font-size="13" text-anchor="start">FROM customers</text><text x="380" y="258" fill="#33ff66" font-size="13" text-anchor="start">GROUP BY city;</text><rect x="498" y="247" width="8" height="13" fill="#ffb000" class="blink"/><rect x="430" y="282" width="60" height="8" fill="#33ff66"/><rect x="410" y="290" width="100" height="10" fill="#000" stroke="#33ff66" stroke-width="2"/><rect x="574" y="250" width="4" height="4" fill="#ffb000"/><rect x="582" y="250" width="4" height="4" fill="#ffb000"/><rect x="590" y="250" width="4" height="4" fill="#ffb000"/><rect x="594" y="244" width="4" height="4" fill="#ffb000"/><rect x="598" y="250" width="4" height="4" fill="#ffb000"/><rect x="594" y="256" width="4" height="4" fill="#ffb000"/><rect x="620" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="625" y="283" width="12" height="4" fill="#33ff66"/><rect x="625" y="291" width="4" height="4" fill="#33ff66"/><rect x="633" y="291" width="4" height="4" fill="#33ff66"/><rect x="620" y="256" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="625" y="261" width="12" height="4" fill="#33ff66"/><rect x="625" y="269" width="4" height="4" fill="#33ff66"/><rect x="633" y="269" width="4" height="4" fill="#33ff66"/><rect x="650" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="655" y="283" width="12" height="4" fill="#33ff66"/><rect x="655" y="291" width="4" height="4" fill="#33ff66"/><rect x="663" y="291" width="4" height="4" fill="#33ff66"/><rect x="650" y="256" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="655" y="261" width="12" height="4" fill="#33ff66"/><rect x="655" y="269" width="4" height="4" fill="#33ff66"/><rect x="663" y="269" width="4" height="4" fill="#33ff66"/><rect x="650" y="234" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="655" y="239" width="12" height="4" fill="#33ff66"/><rect x="655" y="247" width="4" height="4" fill="#33ff66"/><rect x="663" y="247" width="4" height="4" fill="#33ff66"/><rect x="680" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="685" y="283" width="12" height="4" fill="#33ff66"/><rect x="685" y="291" width="4" height="4" fill="#33ff66"/><rect x="693" y="291" width="4" height="4" fill="#33ff66"/><rect x="680" y="256" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="685" y="261" width="12" height="4" fill="#33ff66"/><rect x="685" y="269" width="4" height="4" fill="#33ff66"/><rect x="693" y="269" width="4" height="4" fill="#33ff66"/><rect x="680" y="234" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="685" y="239" width="12" height="4" fill="#33ff66"/><rect x="685" y="247" width="4" height="4" fill="#33ff66"/><rect x="693" y="247" width="4" height="4" fill="#33ff66"/><rect x="680" y="212" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="685" y="217" width="12" height="4" fill="#33ff66"/><rect x="685" y="225" width="4" height="4" fill="#33ff66"/><rect x="693" y="225" width="4" height="4" fill="#33ff66"/><rect x="680" y="190" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="685" y="195" width="12" height="4" fill="#33ff66"/><rect x="685" y="203" width="4" height="4" fill="#33ff66"/><rect x="693" y="203" width="4" height="4" fill="#33ff66"/><rect x="710" y="278" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="283" width="12" height="4" fill="#ffb000"/><rect x="715" y="291" width="4" height="4" fill="#ffb000"/><rect x="723" y="291" width="4" height="4" fill="#ffb000"/><rect x="710" y="256" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="261" width="12" height="4" fill="#ffb000"/><rect x="715" y="269" width="4" height="4" fill="#ffb000"/><rect x="723" y="269" width="4" height="4" fill="#ffb000"/><rect x="710" y="234" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="239" width="12" height="4" fill="#ffb000"/><rect x="715" y="247" width="4" height="4" fill="#ffb000"/><rect x="723" y="247" width="4" height="4" fill="#ffb000"/><rect x="710" y="212" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="217" width="12" height="4" fill="#ffb000"/><rect x="715" y="225" width="4" height="4" fill="#ffb000"/><rect x="723" y="225" width="4" height="4" fill="#ffb000"/><rect x="710" y="190" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="195" width="12" height="4" fill="#ffb000"/><rect x="715" y="203" width="4" height="4" fill="#ffb000"/><rect x="723" y="203" width="4" height="4" fill="#ffb000"/><rect x="710" y="168" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="173" width="12" height="4" fill="#ffb000"/><rect x="715" y="181" width="4" height="4" fill="#ffb000"/><rect x="723" y="181" width="4" height="4" fill="#ffb000"/><rect x="710" y="146" width="22" height="22" fill="none" stroke="#ffb000" stroke-width="2"/><rect x="715" y="151" width="12" height="4" fill="#ffb000"/><rect x="715" y="159" width="4" height="4" fill="#ffb000"/><rect x="723" y="159" width="4" height="4" fill="#ffb000"/><rect x="752" y="250" width="4" height="4" fill="#ffb000"/><rect x="760" y="250" width="4" height="4" fill="#ffb000"/><rect x="768" y="250" width="4" height="4" fill="#ffb000"/><rect x="772" y="244" width="4" height="4" fill="#ffb000"/><rect x="776" y="250" width="4" height="4" fill="#ffb000"/><rect x="772" y="256" width="4" height="4" fill="#ffb000"/><rect x="819" y="86" width="4" height="192" fill="#33ff66"/><rect x="813" y="74" width="16" height="16" fill="#000" stroke="#33ff66" stroke-width="2"/><path d="M819 96h-48v8h8v8h8v8h8v8h8v8h16z" fill="#ffb000"/><rect x="810" y="278" width="22" height="22" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="815" y="283" width="12" height="4" fill="#33ff66"/><rect x="815" y="291" width="4" height="4" fill="#33ff66"/><rect x="823" y="291" width="4" height="4" fill="#33ff66"/><rect x="862" y="250" width="4" height="4" fill="#ffb000"/><rect x="870" y="250" width="4" height="4" fill="#ffb000"/><rect x="878" y="250" width="4" height="4" fill="#ffb000"/><rect x="882" y="244" width="4" height="4" fill="#ffb000"/><rect x="886" y="250" width="4" height="4" fill="#ffb000"/><rect x="882" y="256" width="4" height="4" fill="#ffb000"/><path d="M926 180h60l30 30v90h-90z" fill="#000" stroke="#33ff66" stroke-width="2"/><path d="M986 180v30h30" fill="none" stroke="#33ff66" stroke-width="2"/><rect x="940" y="222" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="940" y="236" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="940" y="250" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="962" y="222" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="962" y="236" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="962" y="250" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="984" y="222" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="984" y="236" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="984" y="250" width="18" height="10" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="936" y="268" width="70" height="22" fill="#ffb000"/><text x="971" y="284" fill="#000" font-size="14" text-anchor="middle">CSV</text><rect x="-24" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="0" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="24" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="48" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="72" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="96" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="120" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="144" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="168" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="192" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="216" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="240" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="264" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="288" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="312" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="336" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="360" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="384" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="408" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="432" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="456" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="480" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="504" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="528" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="552" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="576" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="600" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="624" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="648" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="672" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="696" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="720" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="744" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="768" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="792" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="816" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="840" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="864" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="888" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="912" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="936" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="960" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="984" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1008" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1032" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1056" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1080" y="300" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="-12" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="12" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="36" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="60" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="84" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="108" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="132" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="156" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="180" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="204" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="228" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="252" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="276" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="300" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="324" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="348" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="372" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="396" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="420" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="444" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="468" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="492" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="516" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="540" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="564" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="588" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="612" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="636" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="660" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="684" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="708" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="732" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="756" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="780" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="804" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="828" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="852" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="876" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="900" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="924" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="948" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="972" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="996" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1020" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1044" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1068" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><rect x="1092" y="314" width="24" height="14" fill="none" stroke="#1b8c3a" stroke-width="1.5"/><text x="78" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">1</tspan> CONNECT</text><text x="246" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">2</tspan> ASK</text><text x="461" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">3</tspan> SQL</text><text x="679" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">4</tspan> CHART</text><text x="820" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">5</tspan> INSIGHT</text><text x="971" y="356" fill="#33ff66" font-size="13" text-anchor="middle"><tspan fill="#ffb000">6</tspan> EXPORT</text></svg></div>
 
-      <!-- ================= FEATURES ================= -->
-      <section class="wrap section" id="features">
-        <div class="sec-head">
-          <span class="sec-kicker">Features</span>
-          <h2>Everything between a question and an answer</h2>
-          <p>
-            No SQL needed to get started, and nothing hidden if you do know it.
-          </p>
-        </div>
+      <ul class="stats"><li><svg class="px" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/></svg><div><b>3</b><span>Database engines</span></div></li><li><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><div><b>3</b><span>Steps to an answer</span></div></li><li><svg class="px" viewBox="0 0 9 5" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/></svg><div><b>1-click</b><span>SQL copy</span></div></li><li><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg><div><b>CSV</b><span>Result export</span></div></li></ul>
 
-        <div class="features">
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.3A8 8 0 1 1 21 12z"/></svg>
-            </span>
-            <h3>Ask in plain English</h3>
-            <p>
-              Describe what you want to know the way you would to a colleague.
-              The assistant works out the query for you.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg>
-            </span>
-            <h3>See and copy the SQL</h3>
-            <p>
-              Every answer comes with the generated query, highlighted and one
-              click from your clipboard, so you can check it or reuse it.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg>
-            </span>
-            <h3>Tables, charts and insights</h3>
-            <p>
-              Results arrive as a table with a matching chart or headline
-              number, plus a short plain-English insight about what they show.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
-            </span>
-            <h3>Connect your own databases</h3>
-            <p>
-              Save connections to your PostgreSQL, MySQL or SQLite databases
-              and switch between them from a single dropdown.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            </span>
-            <h3>Searchable query history</h3>
-            <p>
-              Every question you ask is saved with its SQL and run time. Search
-              it, copy from it, or clear it whenever you like.
-            </p>
-          </article>
-
-          <article class="feature">
-            <span class="feature-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
-            </span>
-            <h3>Export to CSV</h3>
-            <p>
-              Take any result set with you. Download it as a CSV and open it in
-              the spreadsheet or tool you already use.
-            </p>
-          </article>
+      <section id="features">
+        <div class="sec-head"><div><span class="kicker">C:\SQL&gt; help features</span><h2>From question<br>to answer</h2></div><p>No SQL needed to get started, and nothing hidden if you do know it.</p></div>
+        <div class="example">
+          <div class="term">
+            <div class="term-bar"><span>example.sql</span><span>0.014 s</span></div>
+            <p class="q">&gt; Count customers in each city</p>
+<pre><code><b>SELECT</b> city, <b>COUNT</b>(*) <b>AS</b> total
+<b>FROM</b> customers
+<b>GROUP BY</b> city
+<b>ORDER BY</b> total <b>DESC</b>;</code></pre>
+          </div>
+          <div class="term">
+            <div class="term-bar"><span>result</span><span>Example</span></div>
+            <div class="row"><span>Mumbai</span><i style="--w:100%"></i><b>412</b></div>
+            <div class="row"><span>Delhi</span><i style="--w:86%"></i><b>356</b></div>
+            <div class="row"><span>Bengaluru</span><i style="--w:72%"></i><b>298</b></div>
+            <div class="row"><span>Chennai</span><i style="--w:44%"></i><b>182</b></div>
+            <p class="insight"><b>Insight</b> Mumbai has the most customers, about 1.2&times; the next city.</p>
+          </div>
         </div>
       </section>
 
-      <!-- ================= HOW IT WORKS ================= -->
-      <section class="wrap section" id="how">
-        <div class="sec-head">
-          <span class="sec-kicker">How it works</span>
-          <h2>From question to answer in three steps</h2>
+      <section id="modules">
+        <div class="sec-head"><div><span class="kicker">C:\SQL&gt; help modules</span><h2>What's inside</h2></div><p>Works with PostgreSQL, MySQL, SQLite and your own saved connections.</p></div>
+        <div class="cards">
+          <a class="card" href="/api/sql-exe/"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/></svg><h3>Assistant</h3><p>Pick a database, ask in plain English and get the SQL, table, chart and insight.</p><span class="go">Open &rsaquo;</span></a>
+          <a class="card" href="/api/db-conn-ui/"><svg class="px" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/></svg><h3>Connections</h3><p>Add and save PostgreSQL, MySQL or SQLite databases. Each one is tested before saving.</p><span class="go">Open &rsaquo;</span></a>
+          <a class="card" href="/api/dash/"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1" height="1"/><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="7" y="0" width="1" height="1"/><rect x="8" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="8" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="2" y="2" width="1" height="1"/><rect x="3" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="6" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="0" y="6" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/></svg><h3>Dashboard</h3><p>Your signed-in overview, one click from the account menu.</p><span class="go">Open &rsaquo;</span></a>
+          <a class="card" href="/api/sql-exe/"><svg class="px" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="5" y="0" width="1" height="1"/><rect x="6" y="0" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/><rect x="0" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="8" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="2" y="6" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="6" width="1" height="1"/><rect x="5" y="6" width="1" height="1"/><rect x="6" y="6" width="1" height="1"/></svg><h3>Query history</h3><p>Every question with its SQL and run time. Search it, copy from it or clear it.</p><span class="go">Open &rsaquo;</span></a>
         </div>
+      </section>
 
-        <ol class="steps">
-          <li class="step">
-            <span class="step-num" aria-hidden="true">1</span>
-            <h3>Connect a database</h3>
-            <p>
-              Add the host, port and a database account. The connection is
-              tested before it is saved.
-            </p>
-          </li>
-
-          <li class="step">
-            <span class="step-num" aria-hidden="true">2</span>
-            <h3>Ask a question</h3>
-            <p>
-              Pick the database, type your question and press
-              <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.
-            </p>
-          </li>
-
-          <li class="step">
-            <span class="step-num" aria-hidden="true">3</span>
-            <h3>Read the answer</h3>
-            <p>
-              Review the SQL, the results, the chart and the insight, then
-              export or ask a follow-up.
-            </p>
-          </li>
+      <section id="how">
+        <div class="sec-head"><div><span class="kicker">C:\SQL&gt; help how it works</span><h2>Three steps</h2></div></div>
+        <ol class="list three">
+          <li><h3><em>01</em> Connect a database</h3><p>Add the host, port and a database account. The connection is tested before it is saved.</p></li>
+          <li><h3><em>02</em> Ask a question</h3><p>Pick the database, type your question and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>.</p></li>
+          <li><h3><em>03</em> Read the answer</h3><p>Review the SQL, the results, the chart and the insight, then export or ask a follow-up.</p></li>
         </ol>
       </section>
 
-      <!-- ================= SECURITY ================= -->
-      <section class="wrap section" id="security">
-        <div class="security">
-          <div class="sec-head left">
-            <span class="sec-kicker">Security</span>
-            <h2>Built to be careful with your data</h2>
-            <p>
-              You choose which database the assistant can reach, and you can see
-              every query it writes.
-            </p>
-          </div>
-
-          <ul class="security-list">
-            <li>
-              <strong>Use a read-only account.</strong>
-              We recommend connecting with a database user that can only read.
-            </li>
-            <li>
-              <strong>Passwords are encrypted.</strong>
-              Your database password is encrypted on the server before it is
-              stored.
-            </li>
-            <li>
-              <strong>Tested before saved.</strong>
-              A connection is only saved once it has connected successfully.
-            </li>
-            <li>
-              <strong>Your history is yours.</strong>
-              Query history is tied to your account and can be cleared at any
-              time.
-            </li>
-          </ul>
-        </div>
+      <section id="security">
+        <div class="sec-head"><div><span class="kicker">C:\SQL&gt; help security</span><h2>Careful with<br>your data</h2></div><p>You choose which database the assistant can reach, and you can see every query it writes.</p></div>
+        <ul class="list two"><li><h3>Use a read-only account</h3><p>We recommend connecting with a database user that can only read.</p></li><li><h3>Passwords are encrypted</h3><p>Your database password is encrypted on the server before it is stored.</p></li><li><h3>Tested before saved</h3><p>A connection is only saved once it has connected successfully.</p></li><li><h3>Your history is yours</h3><p>Query history is tied to your account and can be cleared at any time.</p></li></ul>
       </section>
 
-      <!-- ================= FAQ ================= -->
-      <section class="wrap section" id="faq">
-        <div class="sec-head">
-          <span class="sec-kicker">FAQ</span>
-          <h2>Common questions</h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq">
-            <summary>Do I need to know SQL?</summary>
-            <p>
-              No. Ask in plain English. If you do know SQL, every answer shows
-              the query so you can review or copy it.
-            </p>
-          </details>
-
-          <details class="faq">
-            <summary>Which databases can I connect?</summary>
-            <p>
-              PostgreSQL, MySQL and SQLite. You can save several connections
-              and switch between them on the Assistant page.
-            </p>
-          </details>
-
-          <details class="faq">
-            <summary>Where do my past questions go?</summary>
-            <p>
-              They are saved to your query history with the generated SQL and
-              execution time. You can search the history or clear it.
-            </p>
-          </details>
-
-          <details class="faq">
-            <summary>Can I take the results with me?</summary>
-            <p>
-              Yes. Any result table can be exported as a CSV file.
-            </p>
-          </details>
-        </div>
+      <section id="faq">
+        <div class="sec-head"><div><span class="kicker">C:\SQL&gt; help faq</span><h2>Common<br>questions</h2></div></div>
+        <div class="faq"><details><summary>Do I need to know SQL?</summary><p>No. Ask in plain English. If you do know SQL, every answer shows the query so you can review or copy it.</p></details><details><summary>Which databases can I connect?</summary><p>PostgreSQL, MySQL and SQLite. You can save several connections and switch between them on the Assistant page.</p></details><details><summary>Where do my past questions go?</summary><p>They are saved to your query history with the generated SQL and execution time. You can search the history or clear it.</p></details><details><summary>Can I take the results with me?</summary><p>Yes. Any result table can be exported as a CSV file.</p></details></div>
       </section>
 
-      <!-- ================= FINAL CTA ================= -->
-      <section class="wrap section">
-        <div class="cta">
-          <h2>Ready to ask your first question?</h2>
-          <p>Connect a database and get your first answer in minutes.</p>
-
-          <div class="hero-cta center" data-auth="guest">
-            <a class="btn-primary btn-lg" href="/api/reg-page/">Create your account</a>
-            <a class="btn-ghost btn-lg" href="/api/login-page/">Log in</a>
+      <section class="final">
+        <h2>Ready to ask your first question?</h2>
+        <p>Connect a database and get your first answer in minutes.</p>
+        <div class="cta-row center" data-auth="guest">
+            <a class="btn btn-orange" href="/api/reg-page/">Create your account &rsaquo;</a>
+            <a class="btn btn-line" href="/api/login-page/">Log in</a>
           </div>
-
-          <div class="hero-cta center" data-auth="user">
-            <a class="btn-primary btn-lg" href="/api/sql-exe/">Open Assistant</a>
-            <a class="btn-ghost btn-lg" href="/api/db-conn-ui/">Manage connections</a>
+          <div class="cta-row center" data-auth="user">
+            <a class="btn btn-orange" href="/api/sql-exe/">Open Assistant &rsaquo;</a>
+            <a class="btn btn-line" href="/api/db-conn-ui/">Manage connections</a>
           </div>
-        </div>
       </section>
     </main>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-brand">
-          <span class="brand-mark" aria-hidden="true">SQL</span>
-          <span>
-            <span class="brand-name">AI SQL Assistant</span>
-            <span class="brand-tag">© 2026 AI SQL Assistant</span>
-          </span>
-        </div>
-
-        <nav class="footer-links" aria-label="Footer">
-          <a href="#features">Features</a>
-          <a href="#how">How it works</a>
-          <a href="#security">Security</a>
-          <a href="#faq">FAQ</a>
-
-          <a href="/api/login-page/" data-auth="guest">Log in</a>
-          <a href="/api/register-page/" data-auth="guest">Register</a>
-
-          <a href="/api/" data-auth="user">Assistant</a>
-          <a href="/api/dash/" data-auth="user">Dashboard</a>
-        </nav>
-      </div>
+    <footer class="wrap">
+      <span>&copy; 2026 AI SQL Assistant</span>
+      <nav aria-label="Footer">
+        <a href="#features">Features</a><a href="#modules">Modules</a><a href="#security">Security</a><a href="#faq">FAQ</a>
+        <a href="/api/login-page/" data-auth="guest">Log in</a><a href="/api/reg-page/" data-auth="guest">Register</a>
+        <a href="/api/sql-exe/" data-auth="user">Assistant</a><a href="/api/dash/" data-auth="user">Dashboard</a>
+      </nav>
     </footer>
 
     <script src="{% static 'js/auth.js' %}" defer></script>
