@@ -4,6 +4,9 @@ from agent.llm import llm
 from agent.mcp_client import get_mcp_tools
 from agent.prompts import SYSTEM_PROMPT
 from langchain_core.messages import SystemMessage
+from agent.state import SQLAgentState
+from agent.node import track_sql_execution
+
 
 async def build_graph():
     tools= await get_mcp_tools()
@@ -19,14 +22,16 @@ async def build_graph():
 
         return {'messages':[res]}
 
-    builder=StateGraph(MessagesState)
+    builder=StateGraph(SQLAgentState)
 
     builder.add_node('agent',agent_node)
-    builder.add_node('tools',ToolNode(tools)) 
+    builder.add_node('tools',ToolNode(tools))
+    builder.add_node("track_sql_execution",track_sql_execution) 
 
     builder.add_edge(START,'agent')
     builder.add_conditional_edges('agent',
         tools_condition)
 
-    builder.add_edge('tools','agent')
+    builder.add_edge('tools','track_sql_execution')
+    builder.add_edge('track_sql_execution','agent')
     return builder.compile()
