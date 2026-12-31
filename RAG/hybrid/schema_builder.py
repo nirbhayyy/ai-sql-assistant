@@ -1,4 +1,4 @@
-from django.db.backends.base import schema
+
 from sqlalchemy import inspect
 from RAG.database_connection import EXCLUDED_TABLES
 
@@ -36,7 +36,7 @@ def build_sql_document(engine)->list[dict]:
 
             line = f"- {column_name}: {data_type}"
 
-            if column_name in pk:
+            if column_name in primary_key:
                 line+=' (Primary Key)'
 
             if not col['nullable']:
