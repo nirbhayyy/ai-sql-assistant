@@ -1,51 +1,38 @@
-import asyncio
-
-from agent.graph import build_graph
-from langchain_core.messages import HumanMessage
+from agent.error_classifier import classify_error
 
 
-async def main():
+test_cases = [
+    ("Column not resolved: salary", "correctable"),
+    ("SQL syntax error", "correctable"),
+    ("Ambiguous column name", "correctable"),
+    ("Unauthorized table: auth_user", "security"),
+    ("Unauthorized function: pg_sleep", "security"),
+    ("Only SELECT queries are allowed", "security"),
+    ("Only one SQL Statement is Allowed", "security"),
+    ("Database query execution failed", "system"),
+    ("Connection refused", "system"),
+    ("Unable to parse MCP response", "system"),
+    ("Query timeout", "system"),
+    ("Unexpected error", "unknown"),
+    ("", "none")
+]
 
-    graph = await build_graph()
+passed = 0
 
-    questions = [
-        "How many customers are from Pune?",
-        "What tables are available?",
-        "Show the top 5 products by revenue.",
-        "Delete all customers."
-    ]
+for error, expected in test_cases:
 
-    for question in questions:
+    actual = classify_error(error)
 
-        print("\n" + "=" * 70)
-        print("Question:", question)
-        print("=" * 70)
+    status = "PASS" if actual == expected else "FAIL"
 
-        result = await graph.ainvoke(
-            {
-                "messages": [
-                    HumanMessage(content=question)
-                ],
-                "sql_attempts": 0,
-                "failed_queries": [],
-                "last_sql": "",
-                "last_error": "",
-                "sql_success": False
-            },
-            config={"recursion_limit": 25}
-        )
+    if actual == expected:
+        passed += 1
 
-        for message in result["messages"]:
-            message.pretty_print()
-
-        print("\n--- SQL Execution Tracking ---")
-
-        print("SQL attempts:", result["sql_attempts"])
-        print("Failed queries:", result["failed_queries"])
-        print("Last SQL:", result["last_sql"])
-        print("Last error:", result["last_error"])
-        print("SQL success:", result["sql_success"])
+    print(f"Error: {error}")
+    print(f"Expected: {expected}")
+    print(f"Actual: {actual}")
+    print(f"Status: {status}")
+    print("-" * 50)
 
 
-if __name__ == "__main__":
-    asyncio.run(main())
+print(f"Passed: {passed}/{len(test_cases)}")

@@ -2,7 +2,7 @@ from langchain_core.messages import AIMessage, ToolMessage
 
 from agent.state import SQLAgentState
 from agent.utils import parse_mcp_response
-
+from agent.error_classifier import classify_error
 
 def track_sql_execution(state: SQLAgentState):
 
@@ -61,10 +61,19 @@ def track_sql_execution(state: SQLAgentState):
             if last_sql not in failed_queries:
                 failed_queries.append(last_sql)
 
+    error_type=classify_error(last_error)
+    retry_allow=(
+        sql_attempts>0
+        and not sql_success 
+        and error_type=='correctable'
+    )
+    
     return {
         "sql_attempts": sql_attempts,
         "failed_queries": failed_queries,
         "last_sql": last_sql,
         "last_error": last_error,
-        "sql_success": sql_success
+        "sql_success": sql_success,
+        "error_type": error_type,
+        "retry_allowed": retry_allow
     }
